@@ -6,23 +6,41 @@
 <meta name="robots" content="noindex">
 <title>Dashboard</title>
 <meta name="apple-mobile-web-app-title" content="Dashboard">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0B0B0B">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0B0B;color:#B9B4AA;font:12px/1.5 "Courier Prime",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}a{color:#fff}</style>
+<link rel="apple-touch-icon" href="dashboard/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="dashboard/icon-192.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box;background:#0B0B0B;color:#B9B4AA;font:12px/1.7 "Courier Prime",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+a.b{display:inline-block;margin-top:10px;padding:12px 18px;border:1px solid #fff;color:#fff;text-decoration:none}
+</style>
 </head>
 <body>
-<div style="text-align:center;padding:24px">
-<p id="msg">Work Dashboard</p>
-<p><a id="go" href="https://claude.ai/artifact/FNuGD5HHZbWop1YTXg3Hcr" style="display:inline-block;margin-top:8px;padding:12px 18px;border:1px solid #fff;color:#fff;text-decoration:none">Open dashboard</a></p>
-<p id="tip" style="margin-top:18px;max-width:30ch;line-height:1.7">To install: Share → Add to Home Screen (iPhone/iPad) or File → Add to Dock (Mac).</p>
+<div>
+  <p id="msg">Work Dashboard</p>
+  <p><a class="b" id="btn" href="https://claude.ai/artifact/FNuGD5HHZbWop1YTXg3Hcr">Open dashboard</a></p>
+  <p id="tip" style="max-width:32ch;margin:18px auto 0">To install: Share → Add to Home Screen (iPhone/iPad) or File → Add to Dock (Mac).</p>
 </div>
 <script>
-/* Launcher for the Work Dashboard: carries the Home Screen / Dock icon.
-   It only forwards automatically when opened as an installed app, so you have time to install it from Safari. */
-var standalone=(navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-if(standalone||/[?&]go\b/.test(location.search)){document.getElementById('msg').textContent='Opening dashboard…';document.getElementById('tip').hidden=true;setTimeout(function(){location.replace('https://claude.ai/artifact/FNuGD5HHZbWop1YTXg3Hcr')},200)}
+/* Two jobs in one page:
+   1) Bounce: when the address carries a Things link after the #, hand it to Things (Send to Things from the dashboard).
+      The to-do travels in the #fragment, which browsers never send to any server. Only Things add/json links are accepted.
+   2) Launcher: carries the Home Screen / Dock icon and opens the dashboard. It only forwards on its own when opened
+      as an installed app, so there's time to install it from Safari. */
+(function () {
+  var DASH = 'https://claude.ai/artifact/FNuGD5HHZbWop1YTXg3Hcr';
+  var msg = document.getElementById('msg'), btn = document.getElementById('btn'), tip = document.getElementById('tip');
+  var u = ''; try { u = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  if (/^things:\/\/\/(add|json)\?/.test(u)) {
+    document.title = 'Adding to Things…'; msg.textContent = 'Opening Things…'; tip.hidden = true;
+    btn.textContent = 'Open in Things'; btn.href = u;
+    location.replace(u);
+    setTimeout(function () { msg.textContent = 'Added? You can close this tab. If Things didn’t open, tap the button.'; }, 1200);
+    return;
+  }
+  var standalone = (navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (standalone) { msg.textContent = 'Opening dashboard…'; tip.hidden = true; setTimeout(function () { location.replace(DASH); }, 200); }
+})();
 </script>
 </body>
 </html>
