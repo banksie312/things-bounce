@@ -4,29 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Adding to Things…</title>
-<style>
-body{margin:0;min-height:90vh;display:grid;place-items:center;text-align:center;padding:24px;background:#F9F9F7;color:#2E2C27;font:16px/1.5 -apple-system,"Segoe UI",sans-serif}
-a{display:inline-block;margin-top:14px;background:#C6613F;color:#FCFCFB;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:500}
-</style>
+<title>Dashboard</title>
+<meta name="apple-mobile-web-app-title" content="Dashboard">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0B0B;color:#B9B4AA;font:12px/1.5 "Courier Prime",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}a{color:#fff}</style>
 </head>
 <body>
-<div>
-  <p id="msg">Opening Things…</p>
-  <a id="btn" href="#" hidden>Open in Things</a>
+<div style="text-align:center;padding:24px">
+<p id="msg">Work Dashboard</p>
+<p><a id="go" href="https://claude.ai/artifact/FNuGD5HHZbWop1YTXg3Hcr" style="display:inline-block;margin-top:8px;padding:12px 18px;border:1px solid #fff;color:#fff;text-decoration:none">Open dashboard</a></p>
+<p id="tip" style="margin-top:18px;max-width:30ch;line-height:1.7">To install: Share → Add to Home Screen (iPhone/iPad) or File → Add to Dock (Mac).</p>
 </div>
 <script>
-/* Bounce page for the Work Dashboard: passes a to-do straight to Things.
-   The to-do travels in the #fragment, which browsers never send to any server.
-   Only Things add/json links are accepted; anything else is ignored. */
-(function () {
-  var msg = document.getElementById('msg'), btn = document.getElementById('btn'), u = '';
-  try { u = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
-  if (!/^things:\/\/\/(add|json)\?/.test(u)) { msg.textContent = 'Nothing to add.'; return; }
-  btn.href = u; btn.hidden = false;
-  location.replace(u);
-  setTimeout(function () { msg.textContent = 'Added? You can close this tab. If Things didn’t open, tap the button.'; }, 1200);
-})();
+/* Launcher for the Work Dashboard: carries the Home Screen / Dock icon.
+   It only forwards automatically when opened as an installed app, so you have time to install it from Safari. */
+var standalone=(navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+if(standalone||/[?&]go\b/.test(location.search)){document.getElementById('msg').textContent='Opening dashboard…';document.getElementById('tip').hidden=true;setTimeout(function(){location.replace('https://claude.ai/artifact/FNuGD5HHZbWop1YTXg3Hcr')},200)}
 </script>
 </body>
 </html>
