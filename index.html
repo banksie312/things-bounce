@@ -33,9 +33,24 @@ a.b{display:inline-block;margin-top:10px;padding:12px 18px;border:1px solid #fff
   var u = ''; try { u = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
   if (/^things:\/\/\/(add|json)\?/.test(u)) {
     document.title = 'Adding to Things…'; msg.textContent = 'Opening Things…'; tip.hidden = true;
-    btn.textContent = 'Open in Things'; btn.href = u;
-    location.replace(u);
-    setTimeout(function () { msg.textContent = 'Added? You can close this tab. If Things didn’t open, tap the button.'; }, 1200);
+    /* Primary button: back to the dashboard. Secondary: open Things again if it didn't open. */
+    btn.textContent = '← Back to dashboard'; btn.href = DASH;
+    var again = document.createElement('a'); again.className = 'b'; again.style.cssText = 'margin-left:8px;border-color:#555;color:#B9B4AA';
+    again.textContent = 'Open in Things'; again.href = u; btn.parentNode.appendChild(again);
+    var cameBack = false;
+    function goBack() {
+      if (cameBack) return; cameBack = true; msg.textContent = 'Back to the dashboard…';
+      try { window.close(); } catch (e) {}
+      setTimeout(function () { if (history.length > 1) history.back(); else location.replace(DASH); }, 150);
+      setTimeout(function () { location.replace(DASH); }, 1500);
+    }
+    btn.addEventListener('click', function (e) { e.preventDefault(); goBack(); });
+    var left = false;
+    document.addEventListener('visibilitychange', function () { if (document.hidden) left = true; else if (left) goBack(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && left) goBack(); });
+    window.addEventListener('blur', function () { left = true; });
+    location.href = u;
+    setTimeout(function () { if (!left) msg.textContent = 'If Things didn’t open, tap Open in Things.'; }, 1500);
     return;
   }
   var standalone = (navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
