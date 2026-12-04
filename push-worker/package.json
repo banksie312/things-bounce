@@ -1,0 +1,20 @@
+{
+  "name": "dashboard-push",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "ICS_URL": { "description": "The secret iCal address of your Dashboard Reminders Google Calendar (Google Calendar → Settings → Dashboard Reminders → Integrate calendar → Secret address in iCal format)." },
+      "PAIR_CODE": { "description": "Any code you choose. You type it once on each device when you turn reminders on, so only your devices get your reminders." },
+      "KV": { "description": "Stores your devices and which reminders were sent. Created for you." }
+    }
+  }
+}

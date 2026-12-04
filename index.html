@@ -10,22 +10,25 @@
 <meta name="theme-color" content="#0B0B0B">
 <link rel="apple-touch-icon" href="dashboard/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="dashboard/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box;background:#0B0B0B;color:#B9B4AA;font:12px/1.7 "Courier Prime",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
 a.b{display:inline-block;margin-top:10px;padding:12px 18px;border:1px solid #fff;color:#fff;text-decoration:none}
 </style>
 </head>
 <body>
-<div>
+<div id="box">
   <p id="msg">Work Dashboard</p>
   <p><a class="b" id="btn" href="https://claude.ai/artifact/FNuGD5HHZbWop1YTXg3Hcr">Open dashboard</a></p>
   <p id="tip" style="max-width:32ch;margin:18px auto 0">To install: Share → Add to Home Screen (iPhone/iPad) or File → Add to Dock (Mac).</p>
 </div>
+<script src="config.js"></script>
+<script src="push.js"></script>
 <script>
 /* Two jobs in one page:
    1) Bounce: when the address carries a Things link after the #, hand it to Things (Send to Things from the dashboard).
       The to-do travels in the #fragment, which browsers never send to any server. Only Things add/json links are accepted.
-   2) Launcher: carries the Home Screen / Dock icon and opens the dashboard. It only forwards on its own when opened
+   2) Launcher: carries the Home Screen / Dock icon and opens the dashboard; turns on reminder notifications (push.js). It only forwards on its own when opened
       as an installed app, so there's time to install it from Safari. */
 (function () {
   var DASH = 'https://claude.ai/artifact/FNuGD5HHZbWop1YTXg3Hcr';
@@ -53,8 +56,11 @@ a.b{display:inline-block;margin-top:10px;padding:12px 18px;border:1px solid #fff
     setTimeout(function () { if (!left) msg.textContent = 'If Things didn’t open, tap Open in Things.'; }, 1500);
     return;
   }
+  /* Launcher (and reminder setup, see push.js) */
   var standalone = (navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  if (standalone) { msg.textContent = 'Opening dashboard…'; tip.hidden = true; setTimeout(function () { location.replace(DASH); }, 200); }
+  if (standalone) { msg.textContent = 'Opening dashboard…'; tip.hidden = true; }
+  if (window.DashPush) DashPush.launch(document.getElementById('box'));
+  else if (standalone) setTimeout(function () { location.replace(DASH); }, 200);
 })();
 </script>
 </body>

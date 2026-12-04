@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dashboard-push",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "triggers": { "crons": ["* * * * *"] },
+  "kv_namespaces": [{ "binding": "KV" }],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://banksie312.github.io",
+    "CONTACT": "mailto:brendan@themachine.shop",
+    "OPEN_PATH": "./?open=todos"
+  },
+  "observability": { "enabled": true }
+}
